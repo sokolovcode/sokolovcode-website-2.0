@@ -8,13 +8,17 @@ import { useState } from "react";
 type Props = {
   className?: string
   onClick?: () => void
+  isReset?: boolean
 }
 
-export default ({ className, onClick }: Props) => {
+export default ({ className, onClick, isReset = false }: Props) => {
   const [rotation, setRotation] = useState<number>(0)
 
   const handleClick = () => {
-    setRotation((prevState) => (prevState + 90) % 360)
+    setRotation((prevState) => (
+      isReset ? 0 : (prevState + 90) % 360
+    ))
+
     onClick?.()
   }
 

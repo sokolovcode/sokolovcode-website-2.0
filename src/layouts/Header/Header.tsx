@@ -4,8 +4,10 @@ import ActionButton from "@/components/ActionButton/ActionButton.tsx";
 import clsx from "clsx";
 import { useState } from "react";
 
+type MenuState = 'horizontal' | 'collapsed' | 'vertical'
+
 export default () => {
-  const [isExpanded, setIsExpanded] = useState<boolean>(true)
+  const [menuState, setMenuState] = useState<MenuState>('horizontal')
 
   const menuItems = [
     {
@@ -40,12 +42,26 @@ export default () => {
     },
   ]
 
+  const onMenuToggle = () => {
+    setMenuState((prevState) => {
+      if (prevState === 'horizontal') return 'collapsed'
+      if (prevState === 'collapsed') return 'vertical'
+      return 'horizontal'
+    })
+  }
+
   return (
-    <header className={clsx({
-      [styles.header]: true,
-      [styles.isExpanded]: isExpanded
-    })}>
-      <ActionButton onClick={() => setIsExpanded(false)} />
+    <header
+      className={clsx(styles.header, {
+        [styles.isExpanded]: menuState === 'horizontal',
+        [styles.isCollapsed]: menuState === 'collapsed',
+        [styles.isVertical]: menuState === 'vertical',
+      })}
+    >
+      <ActionButton
+        onClick={onMenuToggle}
+        isReset={menuState === 'vertical'}
+      />
       <nav className={styles.menu}>
         <ul className={styles.list}>
           {menuItems.map(({ label, href, iconName }) => (

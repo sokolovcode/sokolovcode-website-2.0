@@ -3,7 +3,7 @@
 }
 
 .icon {
-  @include square(40px);
+  @include square(fluid(40, 28));
 
   transition: rotate 0.3s;
 }
