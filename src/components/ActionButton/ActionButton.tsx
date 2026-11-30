@@ -3,6 +3,7 @@ import buttonStyles from '../Button/Button.module.scss'
 import headerStyles from '@/layouts/Header/Header.module.scss'
 import clsx from "clsx";
 import Icon from "@/components/Icon/Icon.tsx";
+import { useState } from "react";
 
 type Props = {
   className?: string
@@ -10,6 +11,13 @@ type Props = {
 }
 
 export default ({ className, onClick }: Props) => {
+  const [rotation, setRotation] = useState<number>(0)
+
+  const handleClick = () => {
+    setRotation((prevState) => (prevState + 90) % 360)
+    onClick?.()
+  }
+
   return (
     <button
       className={clsx(className, {
@@ -17,10 +25,11 @@ export default ({ className, onClick }: Props) => {
         [styles.actionButton]: true,
         // [styles.isActive]: isActive,
       })}
-      onClick={onClick}
+      onClick={handleClick}
     >
       <Icon
         className={clsx(headerStyles.icon, styles.icon)}
+        style={{ rotate: `${rotation}deg` }}
         name='action-arrow'
       />
     </button>

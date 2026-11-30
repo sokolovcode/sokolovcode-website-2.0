@@ -3,5 +3,7 @@
 }
 
 .icon {
-  @include square(40px)
+  @include square(40px);
+
+  transition: rotate 0.3s;
 }

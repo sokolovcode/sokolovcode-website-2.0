@@ -2,10 +2,10 @@
   display: flex;
   flex-shrink: 0;
   fill: currentColor;
-  transition-duration: var(--transition-duration);
 
   svg {
     height: auto;
     width: 100%;
+    transition-duration: var(--transition-duration);
   }
 }

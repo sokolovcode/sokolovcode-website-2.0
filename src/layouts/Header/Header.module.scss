@@ -4,11 +4,13 @@
   position: sticky;
   z-index: 100;
   top: var(--section-padding-y);
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: fit-content;
-  margin-inline: auto;
+//  margin-inline: auto;
   padding: 12px;
 //  padding-block: var(--headerPaddingY);
   border-top-color: rgba(255, 255, 255, 0.28);
@@ -25,6 +27,7 @@
     0 12px 40px rgba(0, 0, 0, 0.4),
     inset 0 0.8px 0.8px rgba(255, 255, 255, 0.3),
     inset 0 -1px 1px rgba(255, 255, 255, 0.04);
+  transition-duration: var(--transition-duration-longer);
 
   &.isExpanded {
     .menu {
@@ -35,7 +38,9 @@
 
   &:not(.isExpanded) {
     flex-direction: column;
-    margin-right: var(--container-padding-x);
+    left: calc(100% - var(--container-padding-x));
+//    right: var(--container-padding-x);
+//    margin-right: var(--container-padding-x);
 
     .menu {
       grid-template-rows: 0fr;

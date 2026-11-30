@@ -1,6 +1,5 @@
 import styles from "./Header.module.scss"
 import Icon from "@/components/Icon/Icon.tsx";
-import BurgerButton from "@/components/BurgerButton/BurgerButton.tsx";
 import ActionButton from "@/components/ActionButton/ActionButton.tsx";
 import clsx from "clsx";
 import { useState } from "react";
